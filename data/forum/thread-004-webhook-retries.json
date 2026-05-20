@@ -1,0 +1,22 @@
+{
+  "title": "How do you handle webhook retries in practice?",
+  "question": "Our webhook receiver occasionally times out under load and Acme retries with exponential backoff. By the 5th or 6th retry, hours have passed and the event isn't useful anymore. How is everyone else handling this?",
+  "author": "olga",
+  "created_at": "2025-11-08",
+  "answers": [
+    {
+      "body": "Two things that helped us: (1) make your receiver respond with 2xx as soon as you've durably queued the event — do the actual work async. The 10-second timeout is generous if all you're doing is enqueue. (2) For events where freshness matters more than completeness, dead-letter early instead of waiting through the full 7-attempt schedule. We have a Lambda that polls the DLQ and drops events older than 1 hour.",
+      "author": "petra",
+      "votes": 29,
+      "accepted": true,
+      "created_at": "2025-11-08"
+    },
+    {
+      "body": "We just verify the HMAC signature inline and enqueue to SQS. P99 response time is ~80ms. Zero timeouts since switching to that pattern.",
+      "author": "quentin",
+      "votes": 12,
+      "accepted": false,
+      "created_at": "2025-11-09"
+    }
+  ]
+}

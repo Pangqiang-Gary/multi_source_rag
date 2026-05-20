@@ -1,0 +1,22 @@
+{
+  "title": "Best batch size for /messages? Diminishing returns at some point?",
+  "question": "Docs say up to 500 messages per request. Is bigger always better, or is there a sweet spot?",
+  "author": "aaron",
+  "created_at": "2026-03-02",
+  "answers": [
+    {
+      "body": "We benchmarked this. Throughput plateaus around batch size 200 because the per-message payload validation cost dominates beyond that. Latency per request grows roughly linearly with batch size. We settled on 200 as the default and only go to 500 for backfills where we don't care about per-event latency.",
+      "author": "bea",
+      "votes": 18,
+      "accepted": true,
+      "created_at": "2026-03-02"
+    },
+    {
+      "body": "Confirming bea's numbers — also, watch your client-side serialization cost. JSON-encoding 500 events in Python with the stdlib json module added 40ms on our end. We switched to orjson and it dropped to 4ms.",
+      "author": "cyrus",
+      "votes": 11,
+      "accepted": false,
+      "created_at": "2026-03-03"
+    }
+  ]
+}

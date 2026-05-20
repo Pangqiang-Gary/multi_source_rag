@@ -1,0 +1,22 @@
+{
+  "title": "Anyone using the Snowflake destination at scale?",
+  "question": "We're evaluating Acme → Snowflake as the source-of-truth pipeline for our analytics warehouse. Currently doing ~200M events/day. Anyone running similar volume?",
+  "author": "rajiv",
+  "created_at": "2025-12-15",
+  "answers": [
+    {
+      "body": "Running ~150M/day through it. Two gotchas: (1) the destination is at-least-once, so dedupe on `event_id` in your downstream views — not optional at this scale. (2) Snowpipe lag varies between 30s and 4 minutes depending on warehouse contention; don't size SLAs assuming <1min. The integration itself is rock-solid otherwise.",
+      "author": "sara",
+      "votes": 24,
+      "accepted": true,
+      "created_at": "2025-12-15"
+    },
+    {
+      "body": "We're at 300M/day. Pre-create your tables with the right clustering keys — Acme's auto-created tables have no clustering and queries got slow. Also turn on auto-suspend on the warehouse, the default is too eager and you'll pay for idle compute during low-traffic hours.",
+      "author": "tomas",
+      "votes": 19,
+      "accepted": false,
+      "created_at": "2025-12-18"
+    }
+  ]
+}

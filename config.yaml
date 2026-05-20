@@ -1,0 +1,48 @@
+sources:
+  docs:
+    path: data/docs
+    weight: 1.0
+    authority: 1.0
+    chunking:
+      strategy: markdown_header
+      headers: ["#", "##", "###"]
+      max_chars: 1200
+  forum:
+    path: data/forum
+    weight: 0.5
+    authority: 0.3
+    chunking:
+      strategy: thread
+      max_chars: 1500
+      include_accepted_only: false
+  blogs:
+    path: data/blogs
+    weight: 0.7
+    authority: 0.6
+    chunking:
+      strategy: semantic
+      max_chars: 1000
+      overlap: 150
+
+retrieval:
+  per_source_top_k: 10
+  fused_top_k: 20
+  rrf_k: 60
+
+rerank:
+  enabled: true
+  top_k: 5
+  batch_size: 16
+
+conflict:
+  enabled: true
+  min_pair_similarity: 0.55
+
+generation:
+  max_tokens: 800
+  temperature: 0.2
+  cite_sources: true
+
+logging:
+  format: json
+  level: INFO

@@ -1,0 +1,50 @@
+# Eval set. Add `expected_sources` so the runner can score whether the
+# retriever pulled from the *right* source, not just any source.
+queries:
+  - id: q01
+    question: "How do I rotate API keys without downtime?"
+    expected_sources: [docs, forum]
+
+  - id: q02
+    question: "What is the rate limit for the /messages endpoint?"
+    expected_sources: [docs]
+
+  - id: q03
+    question: "Why am I getting 429 errors after upgrading to v3?"
+    expected_sources: [forum, blogs]
+
+  - id: q04
+    question: "What changed between v2 and v3 of the SDK?"
+    expected_sources: [blogs, docs]
+
+  - id: q05
+    question: "How do other users handle webhook retries?"
+    expected_sources: [forum]
+
+  - id: q06
+    question: "Is there a recommended pattern for batching requests?"
+    expected_sources: [blogs, docs]
+
+  - id: q07
+    question: "How do I configure SSO with Okta?"
+    expected_sources: [docs]
+
+  - id: q08
+    question: "Has anyone successfully integrated with Snowflake?"
+    expected_sources: [forum, blogs]
+
+  - id: q09
+    question: "What is the difference between a workspace and an organization?"
+    expected_sources: [docs]
+
+  - id: q10
+    question: "Why does my dashboard show stale data after a deploy?"
+    expected_sources: [forum, docs]
+
+  - id: q11
+    question: "How should I structure prompts for tool use?"
+    expected_sources: [blogs]
+
+  - id: q12
+    question: "Can I self-host the agent runtime?"
+    expected_sources: [docs, forum]

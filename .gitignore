@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.chroma/
+logs/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.claude/

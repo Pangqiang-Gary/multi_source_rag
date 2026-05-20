@@ -1,0 +1,22 @@
+{
+  "title": "What's the rate limit on /messages?",
+  "question": "Trying to estimate capacity for our ingest pipeline. Can someone confirm the rate limit on POST /messages?",
+  "author": "hannah",
+  "created_at": "2024-03-12",
+  "answers": [
+    {
+      "body": "It's 200 requests per minute per API key. We hit it constantly in prod — you'll want to batch aggressively.",
+      "author": "isaac",
+      "votes": 14,
+      "accepted": true,
+      "created_at": "2024-03-12"
+    },
+    {
+      "body": "Confirming the 200 RPM limit. Workspace-wide cap is 2000 RPM. Acme support told us the same thing last week.",
+      "author": "jamal",
+      "votes": 6,
+      "accepted": false,
+      "created_at": "2024-03-15"
+    }
+  ]
+}

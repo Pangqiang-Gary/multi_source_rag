@@ -1,0 +1,22 @@
+{
+  "title": "Can I self-host the agent runtime on the Pro plan?",
+  "question": "We're on Pro and want to run the agent runtime in our own cluster for compliance reasons. Is this possible?",
+  "author": "uma",
+  "created_at": "2026-02-01",
+  "answers": [
+    {
+      "body": "Yeah — I'm on Pro and have it running. You just need to ask support for the Helm chart access. Took a couple of days to get the pull secret but otherwise straightforward.",
+      "author": "victor",
+      "votes": 7,
+      "accepted": true,
+      "created_at": "2026-02-02"
+    },
+    {
+      "body": "Be careful — the docs say self-host is Enterprise-only. If support enabled it for you on Pro, that's a special-case arrangement; don't assume it works for everyone. We tried on Pro a few months ago and got a hard no.",
+      "author": "wendy",
+      "votes": 11,
+      "accepted": false,
+      "created_at": "2026-02-04"
+    }
+  ]
+}

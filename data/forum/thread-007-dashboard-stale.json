@@ -1,0 +1,22 @@
+{
+  "title": "Dashboard shows yesterday's data after every deploy",
+  "question": "Every time we push a deploy, the Acme dashboard shows numbers from ~12 hours ago for 5–10 minutes. Then it suddenly catches up. Is this expected?",
+  "author": "xander",
+  "created_at": "2026-01-20",
+  "answers": [
+    {
+      "body": "12 hours is way more than the normal ~60s refresh window — that sounds like a stalled Snowpipe, not just normal staleness. Check Settings → Destinations → Snowflake → Pipe status. We had this and the pipe was wedged because of a credentials rotation on the Snowflake side.",
+      "author": "yara",
+      "votes": 22,
+      "accepted": true,
+      "created_at": "2026-01-20"
+    },
+    {
+      "body": "Also worth a hard-refresh (Ctrl-Shift-R) — the dashboard bundle caches and sometimes you're looking at the old JS pinned to old query results. But that wouldn't explain 12 hours, only minutes.",
+      "author": "zane",
+      "votes": 8,
+      "accepted": false,
+      "created_at": "2026-01-21"
+    }
+  ]
+}

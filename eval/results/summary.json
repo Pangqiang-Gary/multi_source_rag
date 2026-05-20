@@ -1,0 +1,148 @@
+{
+  "full": {
+    "n": 12,
+    "source_overlap_hit_rate": 0.917,
+    "total_citations_by_source": {
+      "docs": 41,
+      "forum": 14,
+      "blogs": 5
+    },
+    "conflict_query_rate": 0.25,
+    "avg_conflicts_per_query": 0.58,
+    "timings_s": {
+      "retrieval_s": {
+        "mean": 0.024,
+        "p50": 0.022,
+        "p95": 0.027,
+        "max": 0.047
+      },
+      "rerank_s": {
+        "mean": 1.41,
+        "p50": 1.304,
+        "p95": 1.411,
+        "max": 2.561
+      },
+      "conflict_s": {
+        "mean": 12.041,
+        "p50": 11.38,
+        "p95": 15.286,
+        "max": 20.335
+      },
+      "generation_s": {
+        "mean": 7.059,
+        "p50": 6.998,
+        "p95": 8.397,
+        "max": 9.28
+      }
+    }
+  },
+  "no_conflict": {
+    "n": 12,
+    "source_overlap_hit_rate": 0.917,
+    "total_citations_by_source": {
+      "docs": 41,
+      "forum": 14,
+      "blogs": 5
+    },
+    "conflict_query_rate": 0.0,
+    "avg_conflicts_per_query": 0.0,
+    "timings_s": {
+      "retrieval_s": {
+        "mean": 0.024,
+        "p50": 0.024,
+        "p95": 0.028,
+        "max": 0.029
+      },
+      "rerank_s": {
+        "mean": 1.494,
+        "p50": 1.302,
+        "p95": 1.944,
+        "max": 3.06
+      },
+      "conflict_s": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "generation_s": {
+        "mean": 7.375,
+        "p50": 7.888,
+        "p95": 8.51,
+        "max": 10.147
+      }
+    }
+  },
+  "no_rerank": {
+    "n": 12,
+    "source_overlap_hit_rate": 0.75,
+    "total_citations_by_source": {
+      "docs": 50,
+      "blogs": 10
+    },
+    "conflict_query_rate": 0.417,
+    "avg_conflicts_per_query": 0.83,
+    "timings_s": {
+      "retrieval_s": {
+        "mean": 0.021,
+        "p50": 0.021,
+        "p95": 0.025,
+        "max": 0.029
+      },
+      "rerank_s": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "conflict_s": {
+        "mean": 12.091,
+        "p50": 10.887,
+        "p95": 16.83,
+        "max": 18.764
+      },
+      "generation_s": {
+        "mean": 8.104,
+        "p50": 7.437,
+        "p95": 11.708,
+        "max": 12.979
+      }
+    }
+  },
+  "retrieval_only": {
+    "n": 12,
+    "source_overlap_hit_rate": 0.75,
+    "total_citations_by_source": {
+      "docs": 50,
+      "blogs": 10
+    },
+    "conflict_query_rate": 0.0,
+    "avg_conflicts_per_query": 0.0,
+    "timings_s": {
+      "retrieval_s": {
+        "mean": 0.024,
+        "p50": 0.023,
+        "p95": 0.028,
+        "max": 0.03
+      },
+      "rerank_s": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "conflict_s": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "generation_s": {
+        "mean": 6.805,
+        "p50": 6.617,
+        "p95": 8.701,
+        "max": 8.803
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "How do I rotate API keys without downtime?",
+  "question": "We're getting audited and need to rotate all our prod API keys. Can't take any downtime — what's the right way?",
+  "author": "carla",
+  "created_at": "2025-10-04",
+  "answers": [
+    {
+      "body": "Use `acme keys rotate <key-id> --grace 24h`. The old key stays valid for 24 hours after the new one is issued, so you have time to roll out the new key across your fleet. Default grace is 24h; max is 7 days. If you're paranoid about the leak, use `--grace 0` to revoke immediately.",
+      "author": "diego",
+      "votes": 21,
+      "accepted": true,
+      "created_at": "2025-10-04"
+    },
+    {
+      "body": "We do this every 90 days. The pattern that worked best: rotate with `--grace 48h`, deploy the new key via Vault, watch dashboards for any 401s, then let the grace expire on its own.",
+      "author": "ellen",
+      "votes": 9,
+      "accepted": false,
+      "created_at": "2025-10-05"
+    },
+    {
+      "body": "Easier: just revoke the old key and create a new one. Restart your services.",
+      "author": "frank",
+      "votes": -3,
+      "accepted": false,
+      "created_at": "2025-10-06"
+    }
+  ]
+}
